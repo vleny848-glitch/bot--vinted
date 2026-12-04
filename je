@@ -1,0 +1,18 @@
+name: Vinted
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python check.py
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
